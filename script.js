@@ -1,11 +1,26 @@
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.navigation');
 const contactForm = document.querySelector('#contact-form');
+const courseworkChoices = document.querySelectorAll('.coursework-choice');
+const courseworkViewer = document.querySelector('.coursework-viewer');
+const courseworkImage = document.querySelector('.coursework-image');
+const courseworkCaption = document.querySelector('.coursework-caption');
 
 menuButton.addEventListener('click', () => {
   const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
   menuButton.setAttribute('aria-expanded', String(!isOpen));
   navigation.classList.toggle('is-open', !isOpen);
+});
+
+courseworkChoices.forEach((button) => {
+  button.addEventListener('click', () => {
+    courseworkChoices.forEach((choice) => choice.setAttribute('aria-pressed', String(choice === button)));
+    courseworkImage.src = button.dataset.image;
+    courseworkImage.alt = button.dataset.alt;
+    courseworkCaption.textContent = button.dataset.title;
+    courseworkViewer.hidden = false;
+    courseworkViewer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
 });
 
 contactForm.addEventListener('submit', (event) => {
