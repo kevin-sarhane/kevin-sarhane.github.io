@@ -5,6 +5,8 @@ const courseworkChoices = document.querySelectorAll('.coursework-choice');
 const courseworkViewer = document.querySelector('.coursework-viewer');
 const courseworkImage = document.querySelector('.coursework-image');
 const courseworkCaption = document.querySelector('.coursework-caption');
+const courseworkClose = document.querySelector('.coursework-close');
+let courseworkOpener;
 
 menuButton.addEventListener('click', () => {
   const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
@@ -14,13 +16,22 @@ menuButton.addEventListener('click', () => {
 
 courseworkChoices.forEach((button) => {
   button.addEventListener('click', () => {
+    courseworkOpener = button;
     courseworkChoices.forEach((choice) => choice.setAttribute('aria-pressed', String(choice === button)));
     courseworkImage.src = button.dataset.image;
     courseworkImage.alt = button.dataset.alt;
     courseworkCaption.textContent = button.dataset.title;
-    courseworkViewer.hidden = false;
-    courseworkViewer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    courseworkViewer.showModal();
   });
+});
+
+courseworkClose.addEventListener('click', () => courseworkViewer.close());
+courseworkViewer.addEventListener('click', (event) => {
+  if (event.target === courseworkViewer) courseworkViewer.close();
+});
+courseworkViewer.addEventListener('close', () => {
+  courseworkChoices.forEach((choice) => choice.setAttribute('aria-pressed', 'false'));
+  courseworkOpener?.focus();
 });
 
 contactForm.addEventListener('submit', (event) => {
